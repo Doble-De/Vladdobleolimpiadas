@@ -13,4 +13,4 @@ export const firebaseConfig = {
 
 // UID de la cuenta Google autorizada para administrar el marcador.
 // Se obtiene en Firebase Console > Authentication > Usuarios, tras iniciar sesión una primera vez.
-export const adminUid = "REEMPLAZAR_UID_ADMIN";
+export const adminUid = "rPTgcEjFroami9CksUDWV992h0Y2";
