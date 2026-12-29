@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101024">
+  <title>Administración · Vladdobleolimiadas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-page">
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span><span>VLADDOBLE<span class="brand-light">OLIMPIADAS</span></span></a>
+    <nav class="topnav"><a class="nav-link" href="index.html">← Ver clasificación</a></nav>
+  </header>
+  <main class="admin-shell">
+    <section class="admin-intro"><p class="eyebrow">PANEL PRIVADO</p><h1>Control de la<br><span class="gradient-text">competición.</span></h1><p>Gestiona participantes, equipos, pruebas y resultados.</p></section>
+    <div id="admin-connection" class="notice notice-info" role="status">Comprobando configuración…</div>
+
+    <section id="login-card" class="login-card">
+      <div class="login-icon">🔐</div><h2>Acceso de administrador</h2><p>Entra con la cuenta de Google que has autorizado en Firebase para gestionar la competición.</p>
+      <button id="google-login-button" class="button button-primary google-login-button" type="button"><span class="google-g" aria-hidden="true">G</span> Continuar con Google <span>→</span></button>
+      <p id="login-error" class="form-message" aria-live="polite"></p>
+    </section>
+
+    <section id="admin-panel" class="admin-panel" hidden>
+      <div class="admin-toolbar"><div><span class="pill pill-green">● Sesión iniciada</span><p id="admin-email" class="muted small"></p></div><button id="logout-button" class="button button-ghost" type="button">Cerrar sesión</button></div>
+      <div class="admin-grid">
+        <section class="admin-card">
+          <div class="admin-card-title"><span class="card-icon">👤</span><div><h2>Participantes</h2><p>Añade a las personas que competirán.</p></div></div>
+          <form id="player-form" class="inline-form"><input id="player-name" type="text" maxlength="32" required placeholder="Nombre del participante"><button class="button button-primary" type="submit">Añadir</button></form>
+          <div id="players-list" class="manage-list"><p class="muted">Aún no hay participantes.</p></div>
+        </section>
+
+        <section class="admin-card">
+          <div class="admin-card-title"><span class="card-icon">🤝</span><div><h2>Equipos</h2><p>Selecciona los miembros de cada equipo.</p></div></div>
+          <form id="team-form" class="stack-form compact-form">
+            <label for="team-name">Nombre del equipo</label><input id="team-name" type="text" maxlength="32" required placeholder="Ej. Los invencibles">
+            <label>Miembros</label><div id="team-members" class="member-picker"><p class="muted">Primero añade participantes.</p></div>
+            <button class="button button-secondary" type="submit">Crear equipo</button>
+          </form>
+          <div id="teams-list" class="manage-list"></div>
+        </section>
+
+        <section class="admin-card">
+          <div class="admin-card-title"><span class="card-icon">🎯</span><div><h2>Pruebas</h2><p>Crea pruebas individuales o por equipos.</p></div></div>
+          <form id="game-form" class="stack-form compact-form">
+            <label for="game-name">Nombre de la prueba</label><input id="game-name" type="text" maxlength="48" required placeholder="Ej. Quiz musical">
+            <label for="game-mode">Modalidad</label><select id="game-mode"><option value="individual">Individual</option><option value="teams">Por equipos</option></select>
+            <button class="button button-secondary" type="submit">Añadir prueba</button>
+          </form>
+          <div id="games-list-admin" class="manage-list"></div>
+        </section>
+
+        <section class="admin-card admin-card-wide">
+          <div class="admin-card-title"><span class="card-icon">🏅</span><div><h2>Introducir puntuaciones</h2><p>Los puntos de un juego por equipos se asignan a cada integrante del equipo en la clasificación general.</p></div></div>
+          <form id="score-form" class="score-form">
+            <div><label for="score-game">Prueba</label><select id="score-game" required><option value="">Selecciona una prueba</option></select></div>
+            <div><label for="score-entry">Participante o equipo</label><select id="score-entry" required disabled><option value="">Selecciona primero una prueba</option></select></div>
+            <div><label for="score-points">Puntos</label><input id="score-points" type="number" min="0" max="100000" step="1" required placeholder="0"></div>
+            <button class="button button-primary" type="submit">Guardar puntos</button>
+          </form>
+          <p id="score-feedback" class="form-message" aria-live="polite"></p>
+          <div id="score-overview" class="score-overview"></div>
+        </section>
+      </div>
+      <div id="admin-feedback" class="notice" role="status" hidden></div>
+    </section>
+  </main>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

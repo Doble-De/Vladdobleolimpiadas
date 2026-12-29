@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101024">
+  <meta name="description" content="Clasificación en directo de Vladdobleolimiadas, la competición de fin de año.">
+  <title>Vladdobleolimiadas · Clasificación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="confetti confetti-one" aria-hidden="true"></div>
+  <div class="confetti confetti-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span><span>VLADDOBLE<span class="brand-light">OLIMPIADAS</span></span></a>
+    <nav class="topnav" aria-label="Navegación principal">
+      <a class="nav-link active" href="#clasificacion">Clasificación</a>
+      <a class="nav-link" href="#pruebas">Pruebas</a>
+      <a class="nav-admin" href="admin.html">⚙ Administración</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> MARCADOR EN DIRECTO <span class="eyebrow-divider">·</span> EDICIÓN FIN DE AÑO</p>
+        <h1>Que empiece<br><span class="gradient-text">la competición.</span></h1>
+        <p class="hero-subtitle">Siete pruebas, una clasificación y solo un ganador. ¡Que gane el mejor!</p>
+        <div class="hero-meta"><span>✦ <strong id="player-count">0</strong> participantes</span><span>◷ <strong id="game-count">0</strong> pruebas registradas</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="trophy">🏆</div><span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="spark spark-c">✦</span>
+        <div class="hero-art-label">THE<br><strong>CHAMPION</strong></div>
+      </div>
+    </section>
+
+    <div id="connection-banner" class="notice notice-info" role="status">Conectando con el marcador…</div>
+
+    <section id="clasificacion" class="section-block">
+      <div class="section-heading">
+        <div><p class="eyebrow">EL MARCADOR</p><h2>Clasificación general</h2></div>
+        <span class="section-note"><span class="live-dot"></span> Actualización automática</span>
+      </div>
+      <div id="podium" class="podium-grid" aria-label="Podio"></div>
+      <div class="table-card">
+        <div class="table-heading"><div><span class="table-kicker">RANKING</span><h3>Todos los participantes</h3></div><span class="pill pill-gold">★ Puntos acumulados</span></div>
+        <div class="table-scroll">
+          <table class="score-table">
+            <thead><tr><th class="rank-col">#</th><th>Participante</th><th class="points-col">Puntos</th></tr></thead>
+            <tbody id="ranking-body"><tr><td colspan="3" class="empty-cell">Todavía no hay participantes. El administrador puede añadirlos desde el panel.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pruebas" class="section-block games-section">
+      <div class="section-heading"><div><p class="eyebrow">EL RETO</p><h2>Las pruebas</h2></div><span class="section-note">Individuales y por equipos</span></div>
+      <div id="games-grid" class="games-grid"><div class="empty-game-card">Las pruebas aparecerán aquí cuando se configuren.</div></div>
+    </section>
+
+    <footer class="footer"><span>✦ VLADDOBLEOLIMPIADAS</span><span>La competición se actualiza en directo</span></footer>
+  </main>
+  <script type="module" src="js/public.js"></script>
+</body>
+</html>
