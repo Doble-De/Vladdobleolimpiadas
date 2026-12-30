@@ -1,6 +1,6 @@
 {
   "rules": {
     ".read": true,
-    ".write": "auth != null && auth.uid === 'REEMPLAZAR_UID_ADMIN'"
+    ".write": "auth != null && auth.uid === 'rPTgcEjFroami9CksUDWV992h0Y2'"
   }
 }
