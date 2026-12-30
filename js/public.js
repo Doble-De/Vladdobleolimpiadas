@@ -91,13 +91,21 @@ function renderGames(games, teams, players, scores) {
     const entries = isTeamGame ? teams : players;
 
     // Obtener los resultados de la prueba.
-    const results = entries
-      .filter(entry => resultMap[entry.id])
-      .map(entry => ({
-        name: entry.name,
-        points: Number(resultMap[entry.id].points) || 0
-      }))
-      .sort((a, b) => b.points - a.points);
+const results = entries
+  .filter(entry => resultMap[entry.id])
+  .map(entry => ({
+    name: entry.name,
+
+    // Obtener los integrantes si es una prueba por equipos.
+    members: isTeamGame
+      ? Object.keys(entry.members || {})
+          .map(id => playersById[id]?.name)
+          .filter(Boolean)
+      : [],
+
+    points: Number(resultMap[entry.id].points) || 0
+  }))
+  .sort((a, b) => b.points - a.points);
 
     const modeLabel = isTeamGame
       ? "POR EQUIPOS"
@@ -152,41 +160,53 @@ function renderGames(games, teams, players, scores) {
     }
 
     // MOSTRAR CLASIFICACIÓN DE LA PRUEBA.
-    const resultHtml = results.length
-      ? `
-        <div class="game-results">
+const resultHtml = results.length
+  ? `
+    <div class="game-results">
 
-          ${results.slice(0, 3).map((result, place) => `
-            <div class="game-result-row">
+      ${results.slice(0, 3).map((result, place) => `
+        <div class="game-result-row">
 
-              <span class="game-result-place">
-                ${place + 1}.
-              </span>
+          <span class="game-result-place">
+            ${place + 1}.
+          </span>
 
-              <span>
-                ${escapeHtml(result.name)}
-              </span>
+          <div class="game-result-player">
 
-              <strong>
-                ${formatPoints(result.points)} pts
-              </strong>
+            <strong class="game-result-name">
+              ${escapeHtml(result.name)}
+            </strong>
 
-            </div>
-          `).join("")}
+            ${
+              result.members.length
+                ? `<small class="game-result-members">
+                    ${result.members.map(escapeHtml).join(" · ")}
+                   </small>`
+                : ""
+            }
 
-          ${
-            results.length > 3
-              ? `<div class="game-more">
-                  + ${results.length - 3} resultados más
-                </div>`
-              : ""
-          }
+          </div>
+
+          <strong class="game-result-points">
+            ${formatPoints(result.points)} pts
+          </strong>
 
         </div>
-      `
-      : `<p class="game-pending">
-          Pendiente de puntuaciones
-        </p>`;
+      `).join("")}
+
+      ${
+        results.length > 3
+          ? `<div class="game-more">
+              + ${results.length - 3} resultados más
+             </div>`
+          : ""
+      }
+
+    </div>
+  `
+  : `<p class="game-pending">
+      Pendiente de puntuaciones
+    </p>`;
 
     // GENERAR TARJETA DE LA PRUEBA.
     return `
