@@ -78,7 +78,7 @@ function renderGames(games, teams, players, scores) {
     return;
   }
 
-  // Crear un índice para localizar los participantes por su ID.
+  // Localizar participantes mediante su ID.
   const playersById = Object.fromEntries(
     players.map(player => [player.id, player])
   );
@@ -90,125 +90,83 @@ function renderGames(games, teams, players, scores) {
 
     const entries = isTeamGame ? teams : players;
 
-    // Obtener los resultados de la prueba.
-const results = entries
-  .filter(entry => resultMap[entry.id])
-  .map(entry => ({
-    name: entry.name,
+    // Preparar los resultados.
+    const results = entries
+      .filter(entry => resultMap[entry.id])
+      .map(entry => ({
+        name: entry.name,
 
-    // Obtener los integrantes si es una prueba por equipos.
-    members: isTeamGame
-      ? Object.keys(entry.members || {})
-          .map(id => playersById[id]?.name)
-          .filter(Boolean)
-      : [],
+        // Obtener integrantes únicamente para equipos.
+        members: isTeamGame
+          ? Object.keys(entry.members || {})
+              .map(id => playersById[id]?.name)
+              .filter(Boolean)
+          : [],
 
-    points: Number(resultMap[entry.id].points) || 0
-  }))
-  .sort((a, b) => b.points - a.points);
+        points: Number(resultMap[entry.id].points) || 0
+      }))
+      .sort((a, b) => b.points - a.points);
 
     const modeLabel = isTeamGame
       ? "POR EQUIPOS"
       : "INDIVIDUAL";
 
-    // MOSTRAR INTEGRANTES DE CADA EQUIPO.
-    let teamsHtml = "";
+    // RESULTADOS CON INTEGRANTES INTEGRADOS.
+    const resultHtml = results.length
+      ? `
+        <div class="game-results">
 
-    if (isTeamGame) {
+          ${results.slice(0, 3).map((result, place) => `
+            <div class="game-result-row">
 
-      teamsHtml = `
-        <div class="game-teams">
+              <span class="game-result-place">
+                ${place + 1}.
+              </span>
 
-          <div class="game-teams-title">
-            EQUIPOS PARTICIPANTES
-          </div>
+              <div class="game-result-player">
+
+                <strong class="game-result-name">
+                  ${escapeHtml(result.name)}
+                </strong>
+
+                ${
+                  result.members.length > 0
+                    ? `
+                      <small class="game-result-members">
+                        ${result.members.map(escapeHtml).join(" · ")}
+                      </small>
+                    `
+                    : ""
+                }
+
+              </div>
+
+              <strong class="game-result-points">
+                ${formatPoints(result.points)} pts
+              </strong>
+
+            </div>
+          `).join("")}
 
           ${
-            teams.length > 0
-              ? teams.map(team => {
-
-                  const memberNames = Object.keys(team.members || {})
-                    .map(id => playersById[id]?.name)
-                    .filter(Boolean);
-
-                  return `
-                    <div class="game-team">
-
-                      <strong>
-                        ${escapeHtml(team.name)}
-                      </strong>
-
-                      <span>
-                        ${
-                          memberNames.length > 0
-                            ? memberNames.map(escapeHtml).join(" · ")
-                            : "Sin integrantes"
-                        }
-                      </span>
-
-                    </div>
-                  `;
-
-                }).join("")
-              : `<p class="game-pending">
-                  Todavía no hay equipos creados.
-                </p>`
+            results.length > 3
+              ? `
+                <div class="game-more">
+                  + ${results.length - 3} resultados más
+                </div>
+              `
+              : ""
           }
 
         </div>
+      `
+      : `
+        <p class="game-pending">
+          Pendiente de puntuaciones
+        </p>
       `;
-    }
 
-    // MOSTRAR CLASIFICACIÓN DE LA PRUEBA.
-const resultHtml = results.length
-  ? `
-    <div class="game-results">
-
-      ${results.slice(0, 3).map((result, place) => `
-        <div class="game-result-row">
-
-          <span class="game-result-place">
-            ${place + 1}.
-          </span>
-
-          <div class="game-result-player">
-
-            <strong class="game-result-name">
-              ${escapeHtml(result.name)}
-            </strong>
-
-            ${
-              result.members.length
-                ? `<small class="game-result-members">
-                    ${result.members.map(escapeHtml).join(" · ")}
-                   </small>`
-                : ""
-            }
-
-          </div>
-
-          <strong class="game-result-points">
-            ${formatPoints(result.points)} pts
-          </strong>
-
-        </div>
-      `).join("")}
-
-      ${
-        results.length > 3
-          ? `<div class="game-more">
-              + ${results.length - 3} resultados más
-             </div>`
-          : ""
-      }
-
-    </div>
-  `
-  : `<p class="game-pending">
-      Pendiente de puntuaciones
-    </p>`;
-
-    // GENERAR TARJETA DE LA PRUEBA.
+    // TARJETA DE LA PRUEBA.
     return `
       <article class="game-card">
 
@@ -235,8 +193,6 @@ const resultHtml = results.length
               : "◷ En juego"
           }
         </div>
-
-        ${teamsHtml}
 
         ${resultHtml}
 
