@@ -73,26 +73,24 @@ function renderGames(games, teams, players, scores) {
     grid.innerHTML = `
       <div class="empty-game-card">
         Todavía no se han configurado pruebas.
-        El administrador puede crearlas desde el panel.
       </div>
     `;
     return;
   }
 
-  // Crear un índice de participantes para localizar sus nombres.
-  const playerNames = Object.fromEntries(
-    players.map(player => [player.id, player.name])
+  // Crear un índice para localizar los participantes por su ID.
+  const playersById = Object.fromEntries(
+    players.map(player => [player.id, player])
   );
 
   grid.innerHTML = games.map((game, index) => {
 
     const resultMap = scores[game.id] || {};
-
     const isTeamGame = game.mode === "teams";
 
     const entries = isTeamGame ? teams : players;
 
-    // Obtener resultados de la prueba.
+    // Obtener los resultados de la prueba.
     const results = entries
       .filter(entry => resultMap[entry.id])
       .map(entry => ({
@@ -105,9 +103,12 @@ function renderGames(games, teams, players, scores) {
       ? "POR EQUIPOS"
       : "INDIVIDUAL";
 
-    // Mostrar todos los equipos y sus integrantes.
-    const teamsHtml = isTeamGame
-      ? `
+    // MOSTRAR INTEGRANTES DE CADA EQUIPO.
+    let teamsHtml = "";
+
+    if (isTeamGame) {
+
+      teamsHtml = `
         <div class="game-teams">
 
           <div class="game-teams-title">
@@ -115,11 +116,11 @@ function renderGames(games, teams, players, scores) {
           </div>
 
           ${
-            teams.length
+            teams.length > 0
               ? teams.map(team => {
 
-                  const members = Object.keys(team.members || {})
-                    .map(id => playerNames[id])
+                  const memberNames = Object.keys(team.members || {})
+                    .map(id => playersById[id]?.name)
                     .filter(Boolean);
 
                   return `
@@ -131,8 +132,8 @@ function renderGames(games, teams, players, scores) {
 
                       <span>
                         ${
-                          members.length
-                            ? members.map(escapeHtml).join(" · ")
+                          memberNames.length > 0
+                            ? memberNames.map(escapeHtml).join(" · ")
                             : "Sin integrantes"
                         }
                       </span>
@@ -141,14 +142,16 @@ function renderGames(games, teams, players, scores) {
                   `;
 
                 }).join("")
-              : '<p class="game-pending">Todavía no hay equipos creados.</p>'
+              : `<p class="game-pending">
+                  Todavía no hay equipos creados.
+                </p>`
           }
 
         </div>
-      `
-      : "";
+      `;
+    }
 
-    // Mostrar los resultados.
+    // MOSTRAR CLASIFICACIÓN DE LA PRUEBA.
     const resultHtml = results.length
       ? `
         <div class="game-results">
@@ -181,8 +184,11 @@ function renderGames(games, teams, players, scores) {
 
         </div>
       `
-      : '<p class="game-pending">Pendiente de puntuaciones</p>';
+      : `<p class="game-pending">
+          Pendiente de puntuaciones
+        </p>`;
 
+    // GENERAR TARJETA DE LA PRUEBA.
     return `
       <article class="game-card">
 
