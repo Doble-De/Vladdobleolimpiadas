@@ -128,3 +128,39 @@ input::placeholder { color: #716c86; } select option { background: #15142a; }
 @media (max-width: 460px) {
   .brand { font-size: 11px; }.nav-admin { padding: 9px 11px; font-size: 10px; }.hero h1, .admin-intro h1 { font-size: 43px; }.hero { min-height: 315px; }.hero-meta { gap: 12px; font-size: 10px; }.section-heading { align-items: start; flex-direction: column; gap: 7px; }.section-note { padding: 0; }.podium-card { min-height: 128px; }.podium-1 { min-height: 140px; }.podium-name { font-size: 12px; }.podium-points { font-size: 16px; }.podium-position { font-size: 7px; }.podium-medal { font-size: 18px; }.pill-gold { font-size: 8px; }.games-grid { grid-template-columns: 1fr; }.game-card { min-height: auto; }.footer { flex-direction: column; }.login-card { padding: 23px; }.score-form { grid-template-columns: 1fr; }.score-form .button { grid-column: auto; }.member-picker { grid-template-columns: 1fr 1fr; }.inline-form { flex-direction: column; }.inline-form .button { align-self: flex-start; }
 }
+
+/* Equipos e integrantes en las tarjetas de pruebas */
+
+.game-teams {
+  margin: 12px 0;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.game-teams-title {
+  margin-bottom: 9px;
+  color: #b7a4ff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.game-team {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 0;
+}
+
+.game-team strong {
+  color: #f0dcae;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.game-team span {
+  color: #aaa4c1;
+  font-size: 10px;
+  line-height: 1.6;
+}

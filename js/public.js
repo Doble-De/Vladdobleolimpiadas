@@ -68,22 +68,155 @@ function renderRanking(ranking) {
 
 function renderGames(games, teams, players, scores) {
   const grid = $("#games-grid");
+
   if (!games.length) {
-    grid.innerHTML = '<div class="empty-game-card">Todavía no se han configurado pruebas. El administrador puede crearlas desde el panel.</div>';
+    grid.innerHTML = `
+      <div class="empty-game-card">
+        Todavía no se han configurado pruebas.
+        El administrador puede crearlas desde el panel.
+      </div>
+    `;
     return;
   }
+
+  // Crear un índice de participantes para localizar sus nombres.
+  const playerNames = Object.fromEntries(
+    players.map(player => [player.id, player.name])
+  );
+
   grid.innerHTML = games.map((game, index) => {
+
     const resultMap = scores[game.id] || {};
-    const entries = game.mode === "teams" ? teams : players;
+
+    const isTeamGame = game.mode === "teams";
+
+    const entries = isTeamGame ? teams : players;
+
+    // Obtener resultados de la prueba.
     const results = entries
-      .filter((entry) => resultMap[entry.id])
-      .map((entry) => ({ name: entry.name, points: Number(resultMap[entry.id].points) || 0 }))
+      .filter(entry => resultMap[entry.id])
+      .map(entry => ({
+        name: entry.name,
+        points: Number(resultMap[entry.id].points) || 0
+      }))
       .sort((a, b) => b.points - a.points);
-    const modeLabel = game.mode === "teams" ? "POR EQUIPOS" : "INDIVIDUAL";
+
+    const modeLabel = isTeamGame
+      ? "POR EQUIPOS"
+      : "INDIVIDUAL";
+
+    // Mostrar todos los equipos y sus integrantes.
+    const teamsHtml = isTeamGame
+      ? `
+        <div class="game-teams">
+
+          <div class="game-teams-title">
+            EQUIPOS PARTICIPANTES
+          </div>
+
+          ${
+            teams.length
+              ? teams.map(team => {
+
+                  const members = Object.keys(team.members || {})
+                    .map(id => playerNames[id])
+                    .filter(Boolean);
+
+                  return `
+                    <div class="game-team">
+
+                      <strong>
+                        ${escapeHtml(team.name)}
+                      </strong>
+
+                      <span>
+                        ${
+                          members.length
+                            ? members.map(escapeHtml).join(" · ")
+                            : "Sin integrantes"
+                        }
+                      </span>
+
+                    </div>
+                  `;
+
+                }).join("")
+              : '<p class="game-pending">Todavía no hay equipos creados.</p>'
+          }
+
+        </div>
+      `
+      : "";
+
+    // Mostrar los resultados.
     const resultHtml = results.length
-      ? `<div class="game-results">${results.slice(0, 3).map((result, place) => `<div class="game-result-row"><span class="game-result-place">${place + 1}.</span><span>${escapeHtml(result.name)}</span><strong>${formatPoints(result.points)} pts</strong></div>`).join("")}${results.length > 3 ? `<div class="game-more">+ ${results.length - 3} resultados más</div>` : ""}</div>`
+      ? `
+        <div class="game-results">
+
+          ${results.slice(0, 3).map((result, place) => `
+            <div class="game-result-row">
+
+              <span class="game-result-place">
+                ${place + 1}.
+              </span>
+
+              <span>
+                ${escapeHtml(result.name)}
+              </span>
+
+              <strong>
+                ${formatPoints(result.points)} pts
+              </strong>
+
+            </div>
+          `).join("")}
+
+          ${
+            results.length > 3
+              ? `<div class="game-more">
+                  + ${results.length - 3} resultados más
+                </div>`
+              : ""
+          }
+
+        </div>
+      `
       : '<p class="game-pending">Pendiente de puntuaciones</p>';
-    return `<article class="game-card"><div class="game-card-top"><span class="game-number">PRUEBA ${String(game.order || index + 1).padStart(2, "0")}</span><span class="game-mode">${modeLabel}</span></div><h3>${escapeHtml(game.name)}</h3><div class="game-card-status ${game.status === "finished" ? "is-finished" : ""}">${game.status === "finished" ? "✓ Finalizada" : "◷ En juego"}</div>${resultHtml}</article>`;
+
+    return `
+      <article class="game-card">
+
+        <div class="game-card-top">
+
+          <span class="game-number">
+            PRUEBA ${String(game.order || index + 1).padStart(2, "0")}
+          </span>
+
+          <span class="game-mode">
+            ${modeLabel}
+          </span>
+
+        </div>
+
+        <h3>${escapeHtml(game.name)}</h3>
+
+        <div class="game-card-status ${
+          game.status === "finished" ? "is-finished" : ""
+        }">
+          ${
+            game.status === "finished"
+              ? "✓ Finalizada"
+              : "◷ En juego"
+          }
+        </div>
+
+        ${teamsHtml}
+
+        ${resultHtml}
+
+      </article>
+    `;
+
   }).join("");
 }
 
