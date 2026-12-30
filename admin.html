@@ -55,11 +55,17 @@
         </section>
 
         <section class="admin-card admin-card-wide">
-          <div class="admin-card-title"><span class="card-icon">🏅</span><div><h2>Introducir puntuaciones</h2><p>Los puntos de un juego por equipos se asignan a cada integrante del equipo en la clasificación general.</p></div></div>
-          <form id="score-form" class="score-form">
+<div class="admin-card-title">
+  <span class="card-icon">🏅</span>
+  <div>
+    <h2>Introducir puntuaciones</h2>
+    <p>En las pruebas por equipos, todos sus integrantes reciben los mismos puntos en su clasificación individual. Cada punto equivale a 1.000 puntos.</p>
+  </div>
+</div>          
+<form id="score-form" class="score-form">
             <div><label for="score-game">Prueba</label><select id="score-game" required><option value="">Selecciona una prueba</option></select></div>
             <div><label for="score-entry">Participante o equipo</label><select id="score-entry" required disabled><option value="">Selecciona primero una prueba</option></select></div>
-            <div><label for="score-points">Puntos</label><input id="score-points" type="number" min="0" max="100000" step="1" required placeholder="0"></div>
+            <div><label for="score-points">Puntos base</label><input id="score-points" type="number" min="0" max="100000" step="1" required placeholder="0"></div>
             <button class="button button-primary" type="submit">Guardar puntos</button>
           </form>
           <p id="score-feedback" class="form-message" aria-live="polite"></p>
