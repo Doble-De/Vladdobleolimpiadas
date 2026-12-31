@@ -20,6 +20,22 @@ let currentData = {};
 
 let serverTimeOffset = 0;
 
+// =====================================================
+// SISTEMA DE SONIDO DEL TEMPORIZADOR
+// =====================================================
+
+let audioContext = null;
+
+let timerSoundEnabled = false;
+
+let soundTimerKey = null;
+
+let lastTickBeat = -1;
+
+let observedRunningTimerKey = null;
+
+let alarmedTimerKey = null;
+
 
 // =====================================================
 // MENSAJES DE CONEXIÓN
@@ -101,6 +117,265 @@ function getTimerRemaining(timer) {
     0,
     Number(timer.remainingMs) || 0
   );
+
+}
+
+// =====================================================
+// ACTIVAR SONIDO EN EL NAVEGADOR
+// =====================================================
+
+async function enableTimerSound() {
+
+  const button = $("#timer-sound-button");
+
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) {
+
+    button.textContent = "Audio no disponible";
+
+    button.disabled = true;
+
+    return;
+  }
+
+  try {
+
+    if (!audioContext) {
+      audioContext = new AudioContextClass();
+    }
+
+    await audioContext.resume();
+
+    timerSoundEnabled = true;
+
+    button.textContent = "✓ Sonido activado";
+
+    button.classList.add("sound-enabled");
+
+    button.setAttribute("aria-pressed", "true");
+
+    button.disabled = true;
+
+    // Comprobar si ya estamos dentro de los últimos 10 segundos.
+    updateTimerPopupClock();
+
+  } catch (error) {
+
+    console.error("No se pudo activar el sonido:", error);
+
+    button.textContent = "Error al activar sonido";
+
+  }
+
+}
+
+
+// =====================================================
+// SONIDO TIC-TAC
+// =====================================================
+
+function playClockTick(beatIndex) {
+
+  if (
+    !timerSoundEnabled ||
+    !audioContext ||
+    audioContext.state !== "running"
+  ) {
+    return;
+  }
+
+  const now = audioContext.currentTime;
+
+  const oscillator = audioContext.createOscillator();
+
+  const gain = audioContext.createGain();
+
+  // Alternar dos tonos para simular el tic-tac.
+  oscillator.type = "triangle";
+
+  oscillator.frequency.setValueAtTime(
+    beatIndex % 2 === 0 ? 1250 : 900,
+    now
+  );
+
+  gain.gain.setValueAtTime(0.0001, now);
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.16,
+    now + 0.008
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    now + 0.075
+  );
+
+  oscillator.connect(gain);
+
+  gain.connect(audioContext.destination);
+
+  oscillator.start(now);
+
+  oscillator.stop(now + 0.08);
+
+}
+
+
+// =====================================================
+// ALARMA DE FINALIZACIÓN
+// =====================================================
+
+function playTimerAlarm() {
+
+  if (
+    !timerSoundEnabled ||
+    !audioContext ||
+    audioContext.state !== "running"
+  ) {
+    return;
+  }
+
+  const now = audioContext.currentTime;
+
+  // Tres tonos de aviso.
+  const alarmSequence = [
+    { frequency: 880, start: 0, duration: 0.28 },
+    { frequency: 660, start: 0.38, duration: 0.28 },
+    { frequency: 880, start: 0.76, duration: 0.48 }
+  ];
+
+  alarmSequence.forEach((note) => {
+
+    const oscillator = audioContext.createOscillator();
+
+    const gain = audioContext.createGain();
+
+    const start = now + note.start;
+
+    const end = start + note.duration;
+
+    oscillator.type = "square";
+
+    oscillator.frequency.setValueAtTime(
+      note.frequency,
+      start
+    );
+
+    gain.gain.setValueAtTime(0.0001, start);
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.10,
+      start + 0.015
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001,
+      end
+    );
+
+    oscillator.connect(gain);
+
+    gain.connect(audioContext.destination);
+
+    oscillator.start(start);
+
+    oscillator.stop(end + 0.02);
+
+  });
+
+}
+
+
+// =====================================================
+// CONTROL DE SONIDOS SEGÚN EL TIEMPO RESTANTE
+// =====================================================
+
+function updateTimerSounds(timer, remaining) {
+
+  if (!timer?.visible || timer.status === "closed") {
+    return;
+  }
+
+  // Identificar cada ejecución del temporizador.
+  const currentTimerKey =
+    `${timer.gameId}:${timer.startedAt || timer.endAt || ""}`;
+
+
+  // Detectar si se ha iniciado un temporizador nuevo.
+  if (currentTimerKey !== soundTimerKey) {
+
+    soundTimerKey = currentTimerKey;
+
+    lastTickBeat = -1;
+
+    observedRunningTimerKey = null;
+
+  }
+
+
+  // Mientras el temporizador esté funcionando.
+  if (
+    timer.status === "running" &&
+    remaining > 0
+  ) {
+
+    observedRunningTimerKey = currentTimerKey;
+
+
+    // Activar los sonidos durante los últimos 10 segundos.
+    if (remaining <= 10000) {
+
+      // Dos sonidos por segundo durante 10 segundos.
+      const beatIndex = Math.min(
+        19,
+        Math.floor((10000 - remaining) / 500)
+      );
+
+
+      // Evitar repetir el mismo sonido.
+      if (
+        beatIndex > lastTickBeat &&
+        timerSoundEnabled
+      ) {
+
+        lastTickBeat = beatIndex;
+
+        playClockTick(beatIndex);
+
+      }
+
+    } else {
+
+      lastTickBeat = -1;
+
+    }
+
+  }
+
+
+  // Al llegar a cero, lanzar una única alarma.
+  if (
+    timer.status === "running" &&
+    remaining <= 0
+  ) {
+
+    if (
+      observedRunningTimerKey === currentTimerKey &&
+      alarmedTimerKey !== currentTimerKey
+    ) {
+
+      // Registrar la alarma antes de reproducirla.
+      // Así evitamos que se repita con las actualizaciones de Firebase.
+
+      alarmedTimerKey = currentTimerKey;
+
+      playTimerAlarm();
+
+    }
+
+  }
 
 }
 
@@ -678,6 +953,9 @@ function updateTimerPopupClock() {
 
   const remaining = getTimerRemaining(timer);
 
+  // Gestionar los efectos de sonido del temporizador.
+updateTimerSounds(timer, remaining);
+
 
   const expired =
     timer.status === "running" && remaining <= 0;
@@ -756,7 +1034,11 @@ if (!isConfigured) {
 
 
 } else {
-
+// Activar sonido mediante interacción del usuario.
+$("#timer-sound-button").addEventListener(
+  "click",
+  enableTimerSound
+);
 
   // Sincronizar la hora con el servidor Firebase.
   onValue(

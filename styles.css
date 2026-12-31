@@ -708,3 +708,50 @@ textarea::placeholder {
   }
 
 }
+
+/* =====================================================
+   BOTÓN DE ACTIVACIÓN DE SONIDO
+   ===================================================== */
+
+.timer-sound-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 10px 17px;
+
+  border: 1px solid rgba(201,180,255,.28);
+  border-radius: 999px;
+
+  color: #d7caff;
+  background: rgba(165,139,255,.10);
+
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    color .2s ease;
+}
+
+.timer-sound-button:hover {
+  background: rgba(165,139,255,.2);
+  border-color: rgba(201,180,255,.55);
+}
+
+.timer-sound-button.sound-enabled {
+  color: #a6ebc9;
+  background: rgba(100,214,160,.08);
+  border-color: rgba(100,214,160,.25);
+  cursor: default;
+}
+
+.timer-sound-button:disabled {
+  opacity: 1;
+}

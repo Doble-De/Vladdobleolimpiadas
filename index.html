@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.1">
+  <link rel="stylesheet" href="styles.css?v=3.2">
 </head>
 <body>
   <div class="confetti confetti-one" aria-hidden="true"></div>
@@ -252,14 +252,23 @@
         TIEMPO RESTANTE
       </p>
 
-      <div class="timer-dialog-footer">
-        VLADDOBLEOLIMPIADAS · ¡A POR TODAS!
-      </div>
+      <button
+  id="timer-sound-button"
+  class="timer-sound-button"
+  type="button"
+  aria-pressed="false"
+>
+  🔊 Activar sonido
+</button>
+
+<div class="timer-dialog-footer">
+  VLADDOBLEOLIMPIADAS · ¡A POR TODAS!
+</div>
 
     </section>
   </div>
 
-  <script type="module" src="js/public.js?v=3.1"></script>
+  <script type="module" src="js/public.js?v=3.2"></script>
 
 </body>
 </html>
