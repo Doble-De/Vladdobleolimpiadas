@@ -28,6 +28,9 @@ let audioContext = null;
 
 let timerSoundEnabled = false;
 
+let lastAnnouncedActiveGameId = null;
+let hasReceivedInitialSnapshot = false;
+
 let soundTimerKey = null;
 
 let lastTickBeat = -1;
@@ -35,6 +38,7 @@ let lastTickBeat = -1;
 let observedRunningTimerKey = null;
 
 let alarmedTimerKey = null;
+
 
 
 // =====================================================
@@ -278,6 +282,102 @@ function playTimerAlarm() {
     oscillator.connect(gain);
 
     gain.connect(audioContext.destination);
+
+    oscillator.start(start);
+
+    oscillator.stop(end + 0.02);
+
+  });
+
+}
+
+// =====================================================
+// FANFARRIA DE INICIO DE NUEVA PRUEBA
+// =====================================================
+
+function playGameAnnouncementFanfare() {
+
+  if (
+    !timerSoundEnabled ||
+    !audioContext ||
+    audioContext.state !== "running"
+  ) {
+    return;
+  }
+
+  const now = audioContext.currentTime;
+
+  const master = audioContext.createGain();
+
+  master.gain.setValueAtTime(0.7, now);
+
+  master.connect(audioContext.destination);
+
+  // Secuencia de notas de estilo fanfarria.
+  const notes = [
+    { frequency: 523.25, start: 0.00, duration: 0.24 },
+    { frequency: 659.25, start: 0.24, duration: 0.24 },
+    { frequency: 783.99, start: 0.48, duration: 0.24 },
+    { frequency: 1046.50, start: 0.72, duration: 0.55 }
+  ];
+
+  notes.forEach(note => {
+
+    const oscillator = audioContext.createOscillator();
+
+    const filter = audioContext.createBiquadFilter();
+
+    const gain = audioContext.createGain();
+
+    const start = now + note.start;
+
+    const end = start + note.duration;
+
+    // Sonido de instrumento de metal.
+    oscillator.type = "sawtooth";
+
+    oscillator.frequency.setValueAtTime(
+      note.frequency,
+      start
+    );
+
+    filter.type = "lowpass";
+
+    filter.frequency.setValueAtTime(
+      2200,
+      start
+    );
+
+    filter.Q.setValueAtTime(
+      1.2,
+      start
+    );
+
+    gain.gain.setValueAtTime(
+      0.0001,
+      start
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.13,
+      start + 0.035
+    );
+
+    gain.gain.setValueAtTime(
+      0.13,
+      end - 0.05
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001,
+      end
+    );
+
+    oscillator.connect(filter);
+
+    filter.connect(gain);
+
+    gain.connect(master);
 
     oscillator.start(start);
 
@@ -635,9 +735,11 @@ function renderScoringRules(rules) {
 
 function renderActiveHero(games, playerCount) {
 
-  const activeGame = games.find(
-    (game) => game.status === "active"
-  );
+const activeGame = games.find(
+  game =>
+    game.status === "active" &&
+    game.visible !== false
+);
 
   const defaultHero = $("#hero-default");
 
@@ -884,11 +986,12 @@ function renderTimerPopup() {
     : null;
 
 
-  if (
-    !timer?.visible ||
-    timer.status === "closed" ||
-    !game
-  ) {
+if (
+  !timer?.visible ||
+  timer.status === "closed" ||
+  !game ||
+  game.visible === false
+) {
 
     overlay.hidden = true;
 
@@ -1068,6 +1171,34 @@ $("#timer-sound-button").addEventListener(
         games
       } = computeRanking(currentData);
 
+      // Solo mostrar pruebas publicadas.
+const publicGames = games.filter(
+  game => game.visible !== false
+);
+
+      // Detectar una nueva prueba visible y activa.
+const activeGame = games.find(
+  game =>
+    game.status === "active" &&
+    game.visible !== false
+);
+
+const activeGameId = activeGame?.id || null;
+
+// No reproducir sonido al cargar la web por primera vez.
+// Solo cuando cambia la prueba activa.
+if (
+  hasReceivedInitialSnapshot &&
+  activeGameId &&
+  activeGameId !== lastAnnouncedActiveGameId
+) {
+  playGameAnnouncementFanfare();
+}
+
+lastAnnouncedActiveGameId = activeGameId;
+
+hasReceivedInitialSnapshot = true;
+
 
       const players = toArray(
         currentData.players
@@ -1079,7 +1210,7 @@ $("#timer-sound-button").addEventListener(
 
 
       $("#game-count").textContent =
-        games.length;
+        publicGames.length;
 
 
       renderPodium(ranking);
@@ -1087,14 +1218,14 @@ $("#timer-sound-button").addEventListener(
       renderRanking(ranking);
 
       renderGames(
-        games,
+        publicGames,
         teams,
         players,
         currentData.scores || {}
       );
 
       renderActiveHero(
-        games,
+        publicGames,
         players.length
       );
 

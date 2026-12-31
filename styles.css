@@ -755,3 +755,50 @@ textarea::placeholder {
 .timer-sound-button:disabled {
   opacity: 1;
 }
+
+/* =====================================================
+   ESTADO DE VISIBILIDAD DE LAS PRUEBAS
+   ===================================================== */
+
+.visibility-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+
+.visibility-badge.visible {
+  color: #9ce6c1;
+  background: rgba(100,214,160,.10);
+  border: 1px solid rgba(100,214,160,.2);
+}
+
+.visibility-badge.hidden-game {
+  color: #f2d79c;
+  background: rgba(243,201,107,.09);
+  border: 1px solid rgba(243,201,107,.2);
+}
+
+/* Botón de sonido en la navegación */
+
+.topnav .timer-sound-button {
+  margin: 0;
+  padding: 9px 12px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .topnav .timer-sound-button {
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+
+  .visibility-badge {
+    font-size: 7px;
+  }
+}

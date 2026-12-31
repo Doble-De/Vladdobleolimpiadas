@@ -318,19 +318,20 @@ function renderGames() {
   const games = toArray(currentData.games)
     .sort((a, b) => (a.order || 0) - (b.order || 0));
 
-
   $("#games-list-admin").innerHTML = games.length
 
     ? games.map((game) => {
 
         const active = game.status === "active";
 
+        // Los registros anteriores sin visible se consideran visibles.
+        const isVisible = game.visible !== false;
+
         const statusText = getGameStatusLabel(game.status);
 
         const scoringCount = Object.values(
           game.scoringRules || {}
-        ).filter((rule) => rule && rule.condition).length;
-
+        ).filter(rule => rule && rule.condition).length;
 
         return `
           <div class="manage-row manage-row-column">
@@ -343,11 +344,19 @@ function renderGames() {
                 ${game.mode === "teams" ? "EQUIPOS" : "INDIVIDUAL"}
               </span>
 
+              <span class="visibility-badge ${
+                isVisible ? "visible" : "hidden-game"
+              }">
+                ${isVisible ? "VISIBLE" : "OCULTA"}
+              </span>
+
             </div>
 
             ${
               game.description
-                ? `<span class="muted small">${escapeHtml(game.description)}</span>`
+                ? `<span class="muted small">
+                    ${escapeHtml(game.description)}
+                   </span>`
                 : ""
             }
 
@@ -355,10 +364,8 @@ function renderGames() {
 
               <span class="muted small">
                 Prueba ${game.order || "—"}
-                ·
-                ${statusText}
-                ·
-                ${scoringCount} reglas
+                · ${statusText}
+                · ${scoringCount} reglas
               </span>
 
               <span class="manage-actions">
@@ -371,6 +378,15 @@ function renderGames() {
                   ${active ? "disabled" : ""}
                 >
                   ${active ? "En curso" : "Activar"}
+                </button>
+
+                <button
+                  class="text-action"
+                  data-action="toggle-visibility"
+                  data-id="${escapeAttr(game.id)}"
+                  type="button"
+                >
+                  ${isVisible ? "Ocultar" : "Mostrar"}
                 </button>
 
                 <button
@@ -402,6 +418,7 @@ function renderGames() {
                 </button>
 
               </span>
+
             </div>
 
           </div>
@@ -416,22 +433,22 @@ function renderGames() {
 
   $("#score-game").innerHTML =
     '<option value="">Selecciona una prueba</option>' +
-    games.map((game) => `
+    games.map(game => `
       <option value="${escapeAttr(game.id)}">
         ${escapeHtml(game.name)}
-        ·
-        ${game.mode === "teams" ? "Equipos" : "Individual"}
+        · ${game.mode === "teams" ? "Equipos" : "Individual"}
       </option>
     `).join("");
 
 
-  if (games.some((game) => game.id === selected)) {
+  if (games.some(game => game.id === selected)) {
     $("#score-game").value = selected;
   }
 
   updateScoreEntries();
 
   renderTimerControls(games);
+
 }
 
 
@@ -822,22 +839,19 @@ async function handleGameCreate(event) {
   try {
 
     await set(push(ref(db, "games")), {
+  name,
+  description,
+  mode,
+  scoringRules,
+  order,
 
-      name,
+  status: "open",
 
-      description,
+  // Las nuevas pruebas empiezan ocultas.
+  visible: false,
 
-      mode,
-
-      scoringRules,
-
-      order,
-
-      status: "open",
-
-      createdAt: Date.now()
-
-    });
+  createdAt: Date.now()
+});
 
 
     $("#game-name").value = "";
@@ -947,6 +961,8 @@ async function activateGame(gameId) {
     ) {
 
       updates[`games/${game.id}/status`] = "open";
+      // Al activar una prueba, hacerla visible automáticamente.
+updates[`games/${gameId}/visible`] = true;
 
     }
   }
@@ -1055,6 +1071,33 @@ async function handleManageClick(event) {
 
       await update(ref(db), updates);
 
+      } else if (action === "toggle-visibility") {
+
+  const game = currentData.games?.[id];
+
+  if (!game) return;
+
+  // Si está oculta, mostrarla.
+  // Si está visible, ocultarla.
+  const nextVisibility = game.visible === false;
+
+  await update(
+    ref(db, `games/${id}`),
+    {
+      visible: nextVisibility,
+      visibilityUpdatedAt: serverNow()
+    }
+  );
+
+  showAdminMessage(
+    nextVisibility
+      ? `La prueba «${game.name}» ya es visible para los participantes.`
+      : `La prueba «${game.name}» se ha ocultado.`,
+    "notice-success"
+  );
+
+} else if (action === "activate-game") {
+  await activateGame(id);
 
     } else if (action === "activate-game") {
 
@@ -1238,6 +1281,7 @@ async function handleTimerStart() {
 
   // Activar la prueba seleccionada.
   updates[`games/${gameId}/status`] = "active";
+  updates[`games/${gameId}/visible`] = true;
 
 
   // Guardar el temporizador en Firebase.
