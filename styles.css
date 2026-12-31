@@ -192,3 +192,519 @@ input::placeholder { color: #716c86; } select option { background: #15142a; }
   font-size: 11px;
   color: #e9d39b;
 }
+
+/* =====================================================
+   BANNER DINÁMICO DE PRUEBA ACTIVA
+   ===================================================== */
+
+.hero-default {
+  display: contents;
+}
+
+.hero-active {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 58px);
+  width: 100%;
+}
+
+.hero-live-copy {
+  min-width: 0;
+}
+
+.hero-live-copy h1 {
+  margin: 0;
+  max-width: 680px;
+  overflow-wrap: anywhere;
+  font: 700 clamp(38px, 5.2vw, 62px)/1.02 var(--display);
+  letter-spacing: -.055em;
+}
+
+.hero-live-copy .hero-subtitle {
+  margin: 18px 0 22px;
+}
+
+.hero-scoring-panel {
+  padding: 21px 22px;
+  border: 1px solid rgba(255,225,164,.2);
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(12,11,28,.48), rgba(20,17,43,.62));
+  box-shadow: inset 0 1px rgba(255,255,255,.04);
+  backdrop-filter: blur(8px);
+}
+
+.hero-scoring-kicker {
+  margin: 0 0 14px;
+  color: #c6b8f5;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.hero-scoring-rules {
+  display: grid;
+  gap: 0;
+}
+
+.hero-rule-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(255,255,255,.075);
+  color: #d3cde4;
+  font-size: 11px;
+}
+
+.hero-rule-row:first-child {
+  padding-top: 0;
+}
+
+.hero-rule-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.hero-rule-row strong {
+  flex: 0 0 auto;
+  color: #f3d58f;
+  font: 700 15px var(--display);
+  white-space: nowrap;
+}
+
+.hero-rule-row strong small {
+  color: #aaa2bd;
+  font: 500 9px var(--font);
+}
+
+.scoring-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.hero-scoring-footnote {
+  margin: 14px 0 0;
+  color: rgba(198,190,218,.58);
+  font-size: 9px;
+}
+
+
+/* =====================================================
+   POPUP SINCRONIZADO DEL TEMPORIZADOR
+   ===================================================== */
+
+.timer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(5,4,16,.78);
+  backdrop-filter: blur(10px);
+  animation: timer-overlay-in .2s ease-out;
+}
+
+.timer-dialog {
+  position: relative;
+  width: min(520px, 100%);
+  padding: clamp(25px, 5vw, 42px);
+  overflow: hidden;
+  border: 1px solid rgba(217,193,255,.26);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(166,127,255,.2), transparent 55%),
+    linear-gradient(145deg, #211b42, #121126 78%);
+  box-shadow: 0 30px 100px rgba(0,0,0,.55), 0 0 55px rgba(143,111,255,.12);
+  text-align: center;
+  animation: timer-dialog-in .3s cubic-bezier(.2,.8,.2,1);
+}
+
+.timer-dialog::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  top: -190px;
+  left: calc(50% - 130px);
+  border-radius: 50%;
+  background: rgba(193,163,255,.2);
+  filter: blur(35px);
+  pointer-events: none;
+}
+
+.timer-dialog-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.timer-popup-live,
+.timer-popup-state {
+  color: #c7b8ff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.timer-popup-state {
+  padding: 6px 9px;
+  border: 1px solid rgba(100,214,160,.2);
+  border-radius: 999px;
+  color: #9ce6c1;
+  background: rgba(100,214,160,.08);
+}
+
+.timer-popup-game {
+  position: relative;
+  margin: 0 0 8px;
+  color: #e5d7a8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.timer-dialog h2 {
+  position: relative;
+  margin: 0;
+  font: 700 clamp(25px, 5vw, 36px)/1.1 var(--display);
+  letter-spacing: -.04em;
+}
+
+.timer-popup-description {
+  position: relative;
+  max-width: 390px;
+  margin: 12px auto 23px;
+  color: #bdb6d2;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.timer-countdown {
+  position: relative;
+  margin: 0;
+  color: #f6d991;
+  font: 700 clamp(66px, 15vw, 100px)/1 var(--display);
+  letter-spacing: -.065em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 35px rgba(243,201,107,.2);
+  transition: color .2s ease, text-shadow .2s ease;
+}
+
+.timer-popup-message {
+  position: relative;
+  margin: 13px 0 0;
+  color: #aaa2bd;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+
+.timer-dialog-footer {
+  margin-top: 27px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: rgba(198,190,218,.45);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .17em;
+}
+
+/* Últimos 10 segundos */
+
+.timer-dialog.is-urgent .timer-countdown {
+  color: #ff9aab;
+  text-shadow: 0 0 36px rgba(255,100,130,.32);
+}
+
+.timer-dialog.is-urgent .timer-popup-state {
+  color: #ffb1bd;
+  border-color: rgba(255,130,145,.28);
+  background: rgba(255,130,145,.1);
+}
+
+/* Temporizador pausado */
+
+.timer-dialog.is-paused .timer-countdown {
+  color: #c7b8ff;
+  text-shadow: 0 0 32px rgba(165,139,255,.25);
+}
+
+.timer-dialog.is-paused .timer-popup-state {
+  color: #d0c3ff;
+  border-color: rgba(165,139,255,.28);
+  background: rgba(165,139,255,.1);
+}
+
+/* Tiempo agotado */
+
+.timer-dialog.is-ended .timer-countdown {
+  color: #ff9aab;
+}
+
+.timer-dialog.is-ended .timer-popup-state {
+  color: #ffb1bd;
+  border-color: rgba(255,130,145,.28);
+  background: rgba(255,130,145,.1);
+}
+
+@keyframes timer-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes timer-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* =====================================================
+   FORMULARIO DE DESCRIPCIÓN Y REGLAS DE PUNTUACIÓN
+   ===================================================== */
+
+textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 9px;
+  outline: none;
+  resize: vertical;
+  color: var(--text);
+  background: #100f22;
+  font: 12px/1.5 var(--font);
+}
+
+textarea:focus {
+  border-color: rgba(165,139,255,.7);
+  box-shadow: 0 0 0 3px rgba(165,139,255,.1);
+}
+
+textarea::placeholder {
+  color: #716c86;
+}
+
+.scoring-editor-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+.scoring-editor-heading label {
+  margin: 0 !important;
+}
+
+.scoring-rules-editor {
+  display: grid;
+  gap: 7px;
+}
+
+.scoring-rule-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 92px 28px;
+  gap: 7px;
+  align-items: center;
+}
+
+.scoring-rule-row input {
+  min-width: 0;
+  padding: 10px 9px;
+  font-size: 10px;
+}
+
+.remove-rule-button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 35px;
+  border: 1px solid rgba(255,130,145,.2);
+  border-radius: 8px;
+  color: #ff9eaa;
+  background: rgba(255,130,145,.07);
+  font-size: 17px;
+}
+
+.field-hint {
+  margin: -1px 0 3px;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.game-admin-actions-row {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.manage-actions {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.text-action:disabled {
+  opacity: .5;
+  cursor: default;
+  text-decoration: none;
+}
+
+
+/* =====================================================
+   CONTROLES DEL TEMPORIZADOR EN ADMINISTRACIÓN
+   ===================================================== */
+
+.timer-admin-card {
+  grid-column: 1 / -1;
+}
+
+.timer-admin-form {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: end;
+  gap: 18px;
+}
+
+.timer-admin-form label {
+  display: block;
+  margin: 0 0 7px;
+  color: #c9c3df;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.timer-duration-fields {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+}
+
+.timer-duration-fields > div {
+  width: 100px;
+}
+
+.timer-duration-fields input {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-duration-separator {
+  padding-bottom: 11px;
+  color: #b8a9ed;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.timer-admin-status {
+  margin: 16px 0 12px;
+  padding: 11px 13px;
+  border: 1px solid rgba(165,139,255,.18);
+  border-radius: 10px;
+  color: #c9c0e8;
+  background: rgba(165,139,255,.07);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.timer-admin-status.is-running {
+  color: #a6ebc9;
+  border-color: rgba(100,214,160,.2);
+  background: rgba(100,214,160,.07);
+}
+
+.timer-admin-status.is-paused {
+  color: #d0c3ff;
+  border-color: rgba(165,139,255,.24);
+  background: rgba(165,139,255,.08);
+}
+
+.timer-admin-status.is-ended {
+  color: #ffb3bd;
+  border-color: rgba(255,130,145,.24);
+  background: rgba(255,130,145,.07);
+}
+
+.timer-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.timer-admin-actions .button:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* =====================================================
+   ADAPTACIÓN A MÓVILES
+   ===================================================== */
+
+@media (max-width: 760px) {
+
+  .hero-active {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .hero-scoring-panel {
+    max-width: 100%;
+  }
+
+  .timer-admin-form {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 460px) {
+
+  .hero-live-copy h1 {
+    font-size: 40px;
+  }
+
+  .hero-scoring-panel {
+    padding: 17px;
+  }
+
+  .timer-dialog {
+    padding: 25px 19px;
+    border-radius: 19px;
+  }
+
+  .timer-dialog-top {
+    margin-bottom: 19px;
+  }
+
+  .timer-admin-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .timer-admin-actions .button:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .scoring-rule-row {
+    grid-template-columns: minmax(0,1fr) 76px 28px;
+  }
+
+}

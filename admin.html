@@ -4,77 +4,464 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101024">
+
   <title>Administración · Vladdobleolimiadas</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+
+  <link rel="stylesheet" href="styles.css?v=3.1">
 </head>
+
 <body class="admin-page">
+
   <header class="topbar">
-    <a class="brand" href="index.html"><span class="brand-mark">✦</span><span>VLADDOBLE<span class="brand-light">OLIMPIADAS</span></span></a>
-    <nav class="topnav"><a class="nav-link" href="index.html">← Ver clasificación</a></nav>
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">✦</span>
+      <span>VLADDOBLE<span class="brand-light">OLIMPIADAS</span></span>
+    </a>
+
+    <nav class="topnav">
+      <a class="nav-link" href="index.html">← Ver clasificación</a>
+    </nav>
+
   </header>
+
   <main class="admin-shell">
-    <section class="admin-intro"><p class="eyebrow">PANEL PRIVADO</p><h1>Control de la<br><span class="gradient-text">competición.</span></h1><p>Gestiona participantes, equipos, pruebas y resultados.</p></section>
-    <div id="admin-connection" class="notice notice-info" role="status">Comprobando configuración…</div>
 
+    <section class="admin-intro">
+      <p class="eyebrow">PANEL PRIVADO</p>
+
+      <h1>
+        Control de la<br>
+        <span class="gradient-text">competición.</span>
+      </h1>
+
+      <p>
+        Gestiona participantes, equipos, pruebas, puntuaciones y temporizadores.
+      </p>
+    </section>
+
+    <div id="admin-connection" class="notice notice-info" role="status">
+      Comprobando configuración…
+    </div>
+
+    <!-- ACCESO ADMINISTRADOR -->
     <section id="login-card" class="login-card">
-      <div class="login-icon">🔐</div><h2>Acceso de administrador</h2><p>Entra con la cuenta de Google que has autorizado en Firebase para gestionar la competición.</p>
-      <button id="google-login-button" class="button button-primary google-login-button" type="button"><span class="google-g" aria-hidden="true">G</span> Continuar con Google <span>→</span></button>
+
+      <div class="login-icon">🔐</div>
+
+      <h2>Acceso de administrador</h2>
+
+      <p>
+        Entra con la cuenta de Google que has autorizado en Firebase
+        para gestionar la competición.
+      </p>
+
+      <button
+        id="google-login-button"
+        class="button button-primary google-login-button"
+        type="button"
+      >
+        <span class="google-g" aria-hidden="true">G</span>
+        Continuar con Google
+        <span>→</span>
+      </button>
+
       <p id="login-error" class="form-message" aria-live="polite"></p>
+
     </section>
 
+    <!-- PANEL PRINCIPAL -->
     <section id="admin-panel" class="admin-panel" hidden>
-      <div class="admin-toolbar"><div><span class="pill pill-green">● Sesión iniciada</span><p id="admin-email" class="muted small"></p></div><button id="logout-button" class="button button-ghost" type="button">Cerrar sesión</button></div>
-      <div class="admin-grid">
-        <section class="admin-card">
-          <div class="admin-card-title"><span class="card-icon">👤</span><div><h2>Participantes</h2><p>Añade a las personas que competirán.</p></div></div>
-          <form id="player-form" class="inline-form"><input id="player-name" type="text" maxlength="32" required placeholder="Nombre del participante"><button class="button button-primary" type="submit">Añadir</button></form>
-          <div id="players-list" class="manage-list"><p class="muted">Aún no hay participantes.</p></div>
-        </section>
 
-        <section class="admin-card">
-          <div class="admin-card-title"><span class="card-icon">🤝</span><div><h2>Equipos</h2><p>Selecciona los miembros de cada equipo.</p></div></div>
-          <form id="team-form" class="stack-form compact-form">
-            <label for="team-name">Nombre del equipo</label><input id="team-name" type="text" maxlength="32" required placeholder="Ej. Los invencibles">
-            <label>Miembros</label><div id="team-members" class="member-picker"><p class="muted">Primero añade participantes.</p></div>
-            <button class="button button-secondary" type="submit">Crear equipo</button>
-          </form>
-          <div id="teams-list" class="manage-list"></div>
-        </section>
+      <div class="admin-toolbar">
 
-        <section class="admin-card">
-          <div class="admin-card-title"><span class="card-icon">🎯</span><div><h2>Pruebas</h2><p>Crea pruebas individuales o por equipos.</p></div></div>
-          <form id="game-form" class="stack-form compact-form">
-            <label for="game-name">Nombre de la prueba</label><input id="game-name" type="text" maxlength="48" required placeholder="Ej. Quiz musical">
-            <label for="game-mode">Modalidad</label><select id="game-mode"><option value="individual">Individual</option><option value="teams">Por equipos</option></select>
-            <button class="button button-secondary" type="submit">Añadir prueba</button>
-          </form>
-          <div id="games-list-admin" class="manage-list"></div>
-        </section>
+        <div>
+          <span class="pill pill-green">● Sesión iniciada</span>
+          <p id="admin-email" class="muted small"></p>
+        </div>
 
-        <section class="admin-card admin-card-wide">
-<div class="admin-card-title">
-  <span class="card-icon">🏅</span>
-  <div>
-    <h2>Introducir puntuaciones</h2>
-    <p>En las pruebas por equipos, todos sus integrantes reciben los mismos puntos en su clasificación individual. Cada punto equivale a 1.000 puntos.</p>
-  </div>
-</div>          
-<form id="score-form" class="score-form">
-            <div><label for="score-game">Prueba</label><select id="score-game" required><option value="">Selecciona una prueba</option></select></div>
-            <div><label for="score-entry">Participante o equipo</label><select id="score-entry" required disabled><option value="">Selecciona primero una prueba</option></select></div>
-            <div><label for="score-points">Puntos base</label><input id="score-points" type="number" min="0" max="100000" step="1" required placeholder="0"></div>
-            <button class="button button-primary" type="submit">Guardar puntos</button>
-          </form>
-          <p id="score-feedback" class="form-message" aria-live="polite"></p>
-          <div id="score-overview" class="score-overview"></div>
-        </section>
+        <button id="logout-button" class="button button-ghost" type="button">
+          Cerrar sesión
+        </button>
+
       </div>
+
+      <div class="admin-grid">
+
+        <!-- PARTICIPANTES -->
+        <section class="admin-card">
+
+          <div class="admin-card-title">
+            <span class="card-icon">👤</span>
+
+            <div>
+              <h2>Participantes</h2>
+              <p>Añade a las personas que competirán.</p>
+            </div>
+          </div>
+
+          <form id="player-form" class="inline-form">
+
+            <input
+              id="player-name"
+              type="text"
+              maxlength="32"
+              required
+              placeholder="Nombre del participante"
+            >
+
+            <button class="button button-primary" type="submit">
+              Añadir
+            </button>
+
+          </form>
+
+          <div id="players-list" class="manage-list">
+            <p class="muted">Aún no hay participantes.</p>
+          </div>
+
+        </section>
+
+        <!-- EQUIPOS -->
+        <section class="admin-card">
+
+          <div class="admin-card-title">
+            <span class="card-icon">🤝</span>
+
+            <div>
+              <h2>Equipos</h2>
+              <p>Selecciona los miembros de cada equipo.</p>
+            </div>
+          </div>
+
+          <form id="team-form" class="stack-form compact-form">
+
+            <label for="team-name">Nombre del equipo</label>
+
+            <input
+              id="team-name"
+              type="text"
+              maxlength="32"
+              required
+              placeholder="Ej. Los invencibles"
+            >
+
+            <label>Miembros</label>
+
+            <div id="team-members" class="member-picker">
+              <p class="muted">Primero añade participantes.</p>
+            </div>
+
+            <button class="button button-secondary" type="submit">
+              Crear equipo
+            </button>
+
+          </form>
+
+          <div id="teams-list" class="manage-list"></div>
+
+        </section>
+
+        <!-- CREACIÓN DE PRUEBAS -->
+        <section class="admin-card">
+
+          <div class="admin-card-title">
+            <span class="card-icon">🎯</span>
+
+            <div>
+              <h2>Pruebas</h2>
+              <p>
+                Añade descripción y reglas de puntuación para mostrar en el marcador.
+              </p>
+            </div>
+          </div>
+
+          <form id="game-form" class="stack-form compact-form">
+
+            <label for="game-name">Nombre de la prueba</label>
+
+            <input
+              id="game-name"
+              type="text"
+              maxlength="48"
+              required
+              placeholder="Ej. Quiz musical"
+            >
+
+            <label for="game-description">Descripción breve</label>
+
+            <textarea
+              id="game-description"
+              rows="3"
+              maxlength="220"
+              placeholder="Explica brevemente en qué consiste la prueba..."
+            ></textarea>
+
+            <label for="game-mode">Modalidad</label>
+
+            <select id="game-mode">
+              <option value="individual">Individual</option>
+              <option value="teams">Por equipos</option>
+            </select>
+
+            <div class="scoring-editor-heading">
+
+              <label>Modo de puntuar</label>
+
+              <button
+                id="add-scoring-rule"
+                class="text-action"
+                type="button"
+              >
+                + Añadir regla
+              </button>
+
+            </div>
+
+            <div id="game-scoring-rules" class="scoring-rules-editor">
+
+              <div class="scoring-rule-row">
+
+                <input
+                  class="rule-condition"
+                  type="text"
+                  maxlength="90"
+                  placeholder="Ej. Menos de 30 segundos"
+                >
+
+                <input
+                  class="rule-points"
+                  type="number"
+                  min="0"
+                  max="100000"
+                  step="1"
+                  placeholder="Puntos"
+                >
+
+                <button
+                  class="remove-rule-button"
+                  data-action="remove-scoring-rule"
+                  type="button"
+                  aria-label="Eliminar regla"
+                >
+                  ×
+                </button>
+
+              </div>
+
+            </div>
+
+            <p class="field-hint">
+              Los puntos introducidos se muestran multiplicados por 1.000
+              en la web. Puedes dejar las reglas vacías si no las necesitas.
+            </p>
+
+            <button class="button button-secondary" type="submit">
+              Añadir prueba
+            </button>
+
+          </form>
+
+          <div id="games-list-admin" class="manage-list"></div>
+
+        </section>
+
+        <!-- TEMPORIZADOR -->
+        <section class="admin-card timer-admin-card">
+
+          <div class="admin-card-title">
+
+            <span class="card-icon">⏱️</span>
+
+            <div>
+              <h2>Temporizador en directo</h2>
+              <p>
+                Inicia una prueba con una cuenta atrás visible para todos los participantes.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="timer-admin-form">
+
+            <div class="timer-admin-game">
+
+              <label for="timer-game-select">
+                Prueba que va a comenzar
+              </label>
+
+              <select id="timer-game-select">
+                <option value="">Selecciona una prueba</option>
+              </select>
+
+            </div>
+
+            <div class="timer-duration-fields">
+
+              <div>
+                <label for="timer-minutes">Minutos</label>
+
+                <input
+                  id="timer-minutes"
+                  type="number"
+                  min="0"
+                  max="999"
+                  step="1"
+                  value="0"
+                >
+              </div>
+
+              <span class="timer-duration-separator">:</span>
+
+              <div>
+                <label for="timer-seconds">Segundos</label>
+
+                <input
+                  id="timer-seconds"
+                  type="number"
+                  min="0"
+                  max="59"
+                  step="1"
+                  value="30"
+                >
+              </div>
+
+            </div>
+
+          </div>
+
+          <div
+            id="timer-admin-status"
+            class="timer-admin-status"
+            role="status"
+          >
+            No hay ningún temporizador activo.
+          </div>
+
+          <div class="timer-admin-actions">
+
+            <button
+              id="timer-start-button"
+              class="button button-primary"
+              type="button"
+            >
+              Iniciar prueba y temporizador
+            </button>
+
+            <button
+              id="timer-pause-button"
+              class="button button-secondary"
+              type="button"
+              disabled
+            >
+              Pausar
+            </button>
+
+            <button
+              id="timer-resume-button"
+              class="button button-secondary"
+              type="button"
+              disabled
+            >
+              Reanudar
+            </button>
+
+            <button
+              id="timer-close-button"
+              class="button button-ghost"
+              type="button"
+              disabled
+            >
+              Cerrar popup
+            </button>
+
+          </div>
+
+          <p class="field-hint">
+            Al iniciar, la prueba seleccionada pasa a estar en curso.
+            El popup permanecerá visible al llegar a cero hasta que lo cierres aquí.
+          </p>
+
+        </section>
+
+        <!-- INTRODUCIR PUNTUACIONES -->
+        <section class="admin-card admin-card-wide">
+
+          <div class="admin-card-title">
+
+            <span class="card-icon">🏅</span>
+
+            <div>
+              <h2>Introducir puntuaciones</h2>
+
+              <p>
+                En las pruebas por equipos, todos sus integrantes reciben
+                los mismos puntos en su clasificación individual.
+                Cada punto equivale a 1.000 puntos.
+              </p>
+
+            </div>
+
+          </div>
+
+          <form id="score-form" class="score-form">
+
+            <div>
+              <label for="score-game">Prueba</label>
+
+              <select id="score-game" required>
+                <option value="">Selecciona una prueba</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="score-entry">Participante o equipo</label>
+
+              <select id="score-entry" required disabled>
+                <option value="">Selecciona primero una prueba</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="score-points">Puntos base</label>
+
+              <input
+                id="score-points"
+                type="number"
+                min="0"
+                max="100000"
+                step="1"
+                required
+                placeholder="0"
+              >
+            </div>
+
+            <button class="button button-primary" type="submit">
+              Guardar puntos
+            </button>
+
+          </form>
+
+          <p id="score-feedback" class="form-message" aria-live="polite"></p>
+
+          <div id="score-overview" class="score-overview"></div>
+
+        </section>
+
+      </div>
+
       <div id="admin-feedback" class="notice" role="status" hidden></div>
+
     </section>
+
   </main>
-  <script type="module" src="js/admin.js"></script>
+
+  <script type="module" src="js/admin.js?v=3.1"></script>
+
 </body>
 </html>

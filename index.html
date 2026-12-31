@@ -9,13 +9,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3.1">
 </head>
 <body>
   <div class="confetti confetti-one" aria-hidden="true"></div>
   <div class="confetti confetti-two" aria-hidden="true"></div>
+
   <header class="topbar">
-    <a class="brand" href="index.html"><span class="brand-mark">✦</span><span>VLADDOBLE<span class="brand-light">OLIMPIADAS</span></span></a>
+    <a class="brand" href="index.html">
+      <span class="brand-mark">✦</span>
+      <span>VLADDOBLE<span class="brand-light">OLIMPIADAS</span></span>
+    </a>
+
     <nav class="topnav" aria-label="Navegación principal">
       <a class="nav-link active" href="#clasificacion">Clasificación</a>
       <a class="nav-link" href="#pruebas">Pruebas</a>
@@ -24,46 +29,236 @@
   </header>
 
   <main class="page-shell">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> MARCADOR EN DIRECTO <span class="eyebrow-divider">·</span> EDICIÓN FIN DE AÑO</p>
-        <h1>Que empiece<br><span class="gradient-text">la competición.</span></h1>
-        <p class="hero-subtitle">Siete pruebas, una clasificación y solo un ganador. ¡Que gane el mejor!</p>
-        <div class="hero-meta"><span>✦ <strong id="player-count">0</strong> participantes</span><span>◷ <strong id="game-count">0</strong> pruebas registradas</span></div>
+
+    <!-- BANNER INICIAL -->
+    <section class="hero" id="hero-banner">
+
+      <div id="hero-default" class="hero-default">
+
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="live-dot"></span>
+            MARCADOR EN DIRECTO
+            <span class="eyebrow-divider">·</span>
+            EDICIÓN FIN DE AÑO
+          </p>
+
+          <h1>
+            Que empiece<br>
+            <span class="gradient-text">la competición.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Siete pruebas, una clasificación y solo un ganador.
+            ¡Que gane el mejor!
+          </p>
+
+          <div class="hero-meta">
+            <span>✦ <strong id="player-count">0</strong> participantes</span>
+            <span>◷ <strong id="game-count">0</strong> pruebas registradas</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+          <div class="trophy">🏆</div>
+          <span class="spark spark-a">✦</span>
+          <span class="spark spark-b">✧</span>
+          <span class="spark spark-c">✦</span>
+          <div class="hero-art-label">
+            THE<br>
+            <strong>CHAMPION</strong>
+          </div>
+        </div>
+
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="trophy">🏆</div><span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="spark spark-c">✦</span>
-        <div class="hero-art-label">THE<br><strong>CHAMPION</strong></div>
+
+      <!-- BANNER DE PRUEBA ACTIVA -->
+      <div id="hero-active" class="hero-active" hidden>
+
+        <div class="hero-live-copy">
+
+          <p class="eyebrow">
+            <span class="live-dot"></span>
+            PRUEBA EN DIRECTO
+            <span class="eyebrow-divider">·</span>
+            <span id="active-game-mode">INDIVIDUAL</span>
+          </p>
+
+          <h1 id="active-game-title">
+            Prueba en curso
+          </h1>
+
+          <p id="active-game-description" class="hero-subtitle">
+            Sigue las indicaciones y consigue la mejor puntuación.
+          </p>
+
+          <div class="hero-meta">
+            <span>✦ <strong id="player-count-active">0</strong> participantes</span>
+            <span>◷ <strong id="game-count-active">0</strong> pruebas registradas</span>
+          </div>
+
+        </div>
+
+        <!-- REGLAS DE PUNTUACIÓN -->
+        <aside class="hero-scoring-panel">
+
+          <p class="hero-scoring-kicker">
+            REGLAS DE PUNTUACIÓN
+          </p>
+
+          <div id="active-scoring-rules" class="hero-scoring-rules">
+            <p class="scoring-empty">
+              La organización anunciará cómo se puntúa esta prueba.
+            </p>
+          </div>
+
+          <p class="hero-scoring-footnote">
+            Los puntos se muestran multiplicados por 1.000.
+          </p>
+
+        </aside>
+
       </div>
     </section>
 
-    <div id="connection-banner" class="notice notice-info" role="status">Conectando con el marcador…</div>
+    <div id="connection-banner" class="notice notice-info" role="status">
+      Conectando con el marcador…
+    </div>
 
+    <!-- CLASIFICACIÓN GENERAL -->
     <section id="clasificacion" class="section-block">
+
       <div class="section-heading">
-        <div><p class="eyebrow">EL MARCADOR</p><h2>Clasificación general</h2></div>
-        <span class="section-note"><span class="live-dot"></span> Actualización automática</span>
+        <div>
+          <p class="eyebrow">EL MARCADOR</p>
+          <h2>Clasificación general</h2>
+        </div>
+
+        <span class="section-note">
+          <span class="live-dot"></span>
+          Actualización automática
+        </span>
       </div>
+
       <div id="podium" class="podium-grid" aria-label="Podio"></div>
+
       <div class="table-card">
-        <div class="table-heading"><div><span class="table-kicker">RANKING</span><h3>Todos los participantes</h3></div><span class="pill pill-gold">★ Puntos acumulados</span></div>
+
+        <div class="table-heading">
+          <div>
+            <span class="table-kicker">RANKING</span>
+            <h3>Todos los participantes</h3>
+          </div>
+
+          <span class="pill pill-gold">★ Puntos acumulados</span>
+        </div>
+
         <div class="table-scroll">
           <table class="score-table">
-            <thead><tr><th class="rank-col">#</th><th>Participante</th><th class="points-col">Puntos</th></tr></thead>
-            <tbody id="ranking-body"><tr><td colspan="3" class="empty-cell">Todavía no hay participantes. El administrador puede añadirlos desde el panel.</td></tr></tbody>
+            <thead>
+              <tr>
+                <th class="rank-col">#</th>
+                <th>Participante</th>
+                <th class="points-col">Puntos</th>
+              </tr>
+            </thead>
+
+            <tbody id="ranking-body">
+              <tr>
+                <td colspan="3" class="empty-cell">
+                  Todavía no hay participantes.
+                </td>
+              </tr>
+            </tbody>
           </table>
         </div>
+
       </div>
     </section>
 
+    <!-- PRUEBAS -->
     <section id="pruebas" class="section-block games-section">
-      <div class="section-heading"><div><p class="eyebrow">EL RETO</p><h2>Las pruebas</h2></div><span class="section-note">Individuales y por equipos</span></div>
-      <div id="games-grid" class="games-grid"><div class="empty-game-card">Las pruebas aparecerán aquí cuando se configuren.</div></div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">EL RETO</p>
+          <h2>Las pruebas</h2>
+        </div>
+
+        <span class="section-note">
+          Individuales y por equipos
+        </span>
+      </div>
+
+      <div id="games-grid" class="games-grid">
+        <div class="empty-game-card">
+          Las pruebas aparecerán aquí cuando se configuren.
+        </div>
+      </div>
+
     </section>
 
-    <footer class="footer"><span>✦ VLADDOBLEOLIMPIADAS</span><span>La competición se actualiza en directo</span></footer>
+    <footer class="footer">
+      <span>✦ VLADDOBLEOLIMPIADAS</span>
+      <span>La competición se actualiza en directo</span>
+    </footer>
+
   </main>
-  <script type="module" src="js/public.js?v=2.1"></script>
+
+  <!-- POPUP DEL TEMPORIZADOR -->
+  <div id="timer-overlay" class="timer-overlay" hidden aria-hidden="true">
+
+    <section
+      id="timer-dialog"
+      class="timer-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="timer-popup-title"
+    >
+
+      <div class="timer-dialog-top">
+
+        <span class="timer-popup-live">
+          <span class="live-dot"></span>
+          DESAFÍO EN DIRECTO
+        </span>
+
+        <span id="timer-popup-state" class="timer-popup-state">
+          EN MARCHA
+        </span>
+
+      </div>
+
+      <p id="timer-popup-game" class="timer-popup-game">
+        PRUEBA ACTIVA
+      </p>
+
+      <h2 id="timer-popup-title">
+        ¡Que comience el desafío!
+      </h2>
+
+      <p id="timer-popup-description" class="timer-popup-description">
+        El tiempo está corriendo. ¡Mucha suerte!
+      </p>
+
+      <div id="timer-countdown" class="timer-countdown" aria-live="off">
+        00:30
+      </div>
+
+      <p id="timer-popup-message" class="timer-popup-message">
+        TIEMPO RESTANTE
+      </p>
+
+      <div class="timer-dialog-footer">
+        VLADDOBLEOLIMPIADAS · ¡A POR TODAS!
+      </div>
+
+    </section>
+  </div>
+
+  <script type="module" src="js/public.js?v=3.1"></script>
+
 </body>
 </html>
